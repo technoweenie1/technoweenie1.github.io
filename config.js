@@ -1,179 +1,114 @@
-// CUT START
-var disableSetup = false; // Manually set to true to disable setup page menu option
-var topBarCenterText = "VE3OYN";
+const disableSetup = false;
+const disableLdCfg = false;
+var topBarCenterText = `VA3HDL - FN04ga - .js`;
 
-// Grid layout desired
+// Grid layout
 var layout_cols = 4;
 var layout_rows = 3;
 
 // Menu items
-// Structure is as follows: HTML Color code, Option, target URL, scaling 1=Original Size, side (optional, nothing is Left, "R" is Right)
+// Structure is as follows HTML Color code, Option, target URL, scaling 1=Original Size, side (optional, nothing is Left, "R" is Right)
 // The values are [color code, menu text, target link, scale factor, side],
 // add new lines following the structure for extra menu options. The comma at the end is important!
 var aURL = [
+  ["f3de21", "SATS", "satellite.js"],
+  
+  ["2196F3", "CLUBLOG", "https://clublog.org/livestream/VA3HDL", "1.7"],
   [
-    "FF0000",
-    "Load Cfg",
-    "",
+    "2196F3",
+    "CONTEST",
+    "https://www.contestcalendar.com/fivewkcal.html",
+    "1",
+  ],
+  ["2196F3", "DX CLUSTER", "https://dxcluster.ha8tks.hu/map/", "1"],
+  [
+    "2196F3",
+    "LIGHTNING",
+    "https://map.blitzortung.org/#3.87/36.5/-89.41",
+    "1",
+    "R",
+  ],
+  ["2196F3", "PISTAR", "http://pi-star.local/", "1.2"],
+  [
+    "2196F3",
+    "RADAR",
+    "dark|https://weather.gc.ca/?layers=alert,radar&center=43.39961001,-78.53212031&zoom=6&alertTableFilterProv=ON",
     "1",
     "R"
   ],
+  ["2196F3", "TIME.IS", "https://time.is/", "1", "R"],
   [
-    "#ff0000",
-    "Load Cfg",
-    "",
-    1,
-    "R"
-  ],
-  [
-    "#f3de21",
-    "mto.js",
-    "undefined",
-    null,
-    "undefined"
-  ],
-  [
-    "#2196f3",
-    "LIGHTNING",
-    "https://map.blitzortung.org/#3.87/36.5/-89.41",
-    1,
-    "R"
-  ],
-  [
-    "#2196f3",
-    "RADAR",
-    "https://weather.gc.ca/?layers=alert,radar&center=43.39961001,-78.53212031&zoom=6&alertTableFilterProv=ON",
-    1,
-    "R"
-  ],
-  [
-    "#2196f3",
-    "TIME.IS",
-    "https://time.is/",
-    1,
-    "R"
-  ],
-  [
-    "#2196f3",
+    "2196F3",
     "WEATHER",
     "https://openweathermap.org/weathermap?basemap=map&cities=true&layer=temperature&lat=44.0157&lon=-79.4591&zoom=5",
-    1,
-    "R"
+    "1",
+    "R",
   ],
   [
-    "#2196f3",
+    "2196F3",
     "WINDS",
-    "iframe|https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=hrrr&level=surface&lat=42.985&lon=-79.262",
-    1,
-    "R"
+    "https://earth.nullschool.net/#current/wind/surface/level/orthographic=-78.79,44.09,3000",
+    "1",
+    "R",
   ],
-  [
-    "#c061cb",
-    "ISS",
-    "https://www.heavens-above.com/orbitdisplay.aspx?icon=iss&width=600&height=300&mode=M&satid=25544",
-    3,
-    "R"
-  ]
 ];
 
-// Feed items
-// Structure is as follows: target URL
-// The values are [target link]
-var aRSS = [
-  [
-    "https://weather.gc.ca/rss/weather/42.99_-79.251_e.xml",
-    5
-  ]
-];
-
-// Dashboard Tiles items
-// Tile Structure is Title, Source URL
-// To display a website on the tiles use "iframe|" keyword before the tile URL
-// [Title, Source URL],
+// Dashboard items
+// Structure is Title, Image Source URL
+// [Title, Image Source URL],
 // the comma at the end is important!
+// You can't add more items because there are only 12 placeholders on the dashboard
+// but you can replace the titles and the images with anything you want.
 var aIMG = [
+  [["Radar CONUS", "Radar Small"], "https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif", "https://radar.weather.gov/ridge/standard/CONUS_loop.gif"],
   [
-    "",
-    "https://radar.weather.gov/ridge/standard/KBUF_loop.gif"
+    "LOCAL RADAR (inverted)",
+    "invert|https://radar.weather.gov/ridge/standard/KNQA_loop.gif",
   ],
   [
-    "",
-    "iframe|https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=hrrr&level=surface&lat=42.985&lon=-79.262",
-    "https://weather.gc.ca/data/satellite/goes_ecan_1070_100.jpg"
+    "NOAA D-RAP (inverted)",
+    "invert|https://s.w-x.co/staticmaps/wu/wxtype/county_loc/bgm/animate.png",
   ],
   [
-    "",
-    "https://www.weather.gov/images/buf/WxStory/WeatherStory4.png",
-    "iframe|https://api.wo-cloud.com/content/widget/?geoObjectKey=5690532&language=en&region=US&timeFormat=HH:mm&windUnit=kmh&systemOfMeasurement=metric&temperatureUnit=celsius"
+    "ISS POSITION",
+    "https://www.heavens-above.com/orbitdisplay.aspx?icon=iss&width=600&height=300&mode=M&satid=25544",
   ],
   [
-    "",
-    "iframe|https://globe.adsb.fi/"
+    "SATELLITE CAN",
+    "https://cdn.star.nesdis.noaa.gov/GOES16/GLM/SECTOR/can/EXTENT3/GOES16-CAN-EXTENT3-1125x560.gif",
   ],
   [
-    "",
-    "https://511on.ca/map/Cctv/556",
-    "https://511on.ca/map/Cctv/2186",
-    "https://511on.ca/map/Cctv/2572",
-    "https://511on.ca/map/Cctv/2556",
-    "https://511on.ca/map/Cctv/545",
-    "https://511on.ca/map/Cctv/2258",
-    "https://511on.ca/map/Cctv/544",
-    "https://511on.ca/map/Cctv/28",
-    "https://511on.ca/map/Cctv/574",
-    "https://511on.ca/map/Cctv/2420",
-    "https://511on.ca/map/Cctv/563",
-    "https://511on.ca/map/Cctv/2188",
-    "https://511on.ca/map/Cctv/631",
-    "https://511on.ca/map/Cctv2572",
-    "https://511on.ca/map/Cctv/539"
+    "SATELLITE CGL",
+    "https://cdn.star.nesdis.noaa.gov/GOES16/GLM/SECTOR/cgl/EXTENT3/GOES16-CGL-EXTENT3-600x600.gif",
   ],
   [
-    "",
-    "https://x-hv1.pivotalweather.com/maps/ndfd/latest/ndfd_24hqpf.us_ne.png",
-    "https://x-hv1.pivotalweather.com/maps/ndfd/latest/ndfd_24hsnow.us_ne.png",
-    "https://x-hv1.pivotalweather.com/maps/warnings/nwshaz.us_ne.png"
+    "LIGHTNING",
+    "https://images.lightningmaps.org/blitzortung/america/index.php?animation=usa",
   ],
   [
-    "",
-    "https://www.wpc.ncep.noaa.gov/Prob_Precip/idss-map/mapgen.php?office=BUF&ptype=prob_sn&summary=true&pointpreferences=BUF&product=expected&2025111221"
+    "LIGHTNING LOCAL",
+    "https://www.blitzortung.org/en/Images/image_b_ny.png",
   ],
+  ["YOUTUBE EXAMPLE", "iframe|https://www.youtube.com/embed/fzPFaXAV_2Y?autoplay=1&mute=1"],
   [
-    "",
-    "https://www.quebec511.info/Images/Cameras/Montreal/cam/0100084.jpg"
+    "WEBSITE EXAMPLE",
+    "iframe|https://globe.adsbexchange.com/?airport=YYZ",
   ],
-  [
-    "",
-    "iframe|https://www.youtube.com/embed/UBTpYGj4cik?autoplay=1&mute=1"
-  ],
-  [
-    "",
-    "iframe|https://www.youtube.com/embed/yF7XdpkL34w?autoplay=1&mute=1"
-  ],
-  [
-    "",
-    "iframe|https://www.youtube.com/embed/ivbma_oVG9w?autoplay=1&mute=1"
-  ],
-  [
-    "",
-    "iframe|https://www.youtube.com/embed/gIv9J38Dax8?autoplay=1&mute=1"
-  ]
+  ["VIDEO EXAMPLE", "https://himawari8.nict.go.jp/movie/720/20240611_pifd.mp4"],
+  ["HF PROPAGATION",
+    "https://www.hamqsl.com/solar101vhf.php"],
 ];
 
-// Image rotation intervals in milliseconds per tile - If the line below is commented, tiles will be rotated every 5000 milliseconds (5s)
+// Image rotation intervals in milliseconds per tile - If the line below is commented, all tiles will be rotated every 30000 milliseconds (30s)
 var tileDelay = [
-  60000,
-  10000,
-  10000,
-  3600000,
-  5000,
-  4000,
-  5000,
-  60000,
-  3600000,
-  3600000,
-  3600000,
-  3600000
+  11200,10000,11000,10100,
+  10200,10500,10300,10600,
+  30400,60700,60900,10800
 ];
 
-// CUT END
+// RSS feed items
+// Structure is [feed URL, refresh interval in minutes]
+var aRSS = [
+  ["https://www.amsat.org/feed/", 60],           // Example RSS feed, refresh every 60 minutes
+  ["https://daily.hamweekly.com/atom.xml", 120], // Example Atom feed, refresh every 120 minutes
+  ];
